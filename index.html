@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoveMint | Dashboard</title>
+  <!-- Free Google font. If you are offline, the page falls back to a system font. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER: logo + navigation (becomes a bottom tab bar on phones) -->
+  <header class="topbar">
+    <a href="#" class="logo" aria-label="MoveMint home">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <circle cx="16" cy="16" r="16" fill="#7fd8b5"/>
+        <path d="M7 19l5-7 4 5 3-4 6 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>MoveMint</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#" class="nav-link active"><span aria-hidden="true">🏠</span> Home</a>
+      <a href="#workouts" class="nav-link"><span aria-hidden="true">🏋️</span> Workouts</a>
+      <a href="#challenge" class="nav-link"><span aria-hidden="true">🏆</span> Challenge</a>
+      <a href="#progress" class="nav-link"><span aria-hidden="true">📈</span> Progress</a>
+    </nav>
+  </header>
+
+  <main class="page">
+
+    <!-- Shown only if the browser cannot save data -->
+    <p class="warning" id="storage-warning" role="alert" hidden>
+      Your browser is blocking saved data, so nothing you enter will be kept after a refresh.
+    </p>
+
+    <section class="welcome">
+      <p class="date" id="today-date"></p>
+      <h1>Let's get moving!</h1>
+      <p class="subtitle">Small steps today add up to big wins this week.</p>
+    </section>
+
+    <!-- TOTALS: calculated from your saved sessions -->
+    <section class="card totals">
+      <div class="stats">
+        <div class="stat"><strong id="total-min">0</strong><span>total workout minutes</span></div>
+        <div class="stat"><strong id="total-sessions">0</strong><span>sessions completed</span></div>
+        <div class="stat"><strong id="total-kcal">–</strong><span>est. kcal (estimate only)</span></div>
+      </div>
+      <form id="weight-form" class="inline-form" novalidate>
+        <label for="weight">Body weight in kg (optional, for calorie estimates)</label>
+        <input id="weight" type="number" inputmode="decimal" step="0.1" min="30" max="300" placeholder="e.g. 60">
+        <button class="btn btn-small" type="submit">Save</button>
+      </form>
+      <p class="form-msg" id="weight-msg" role="alert"></p>
+    </section>
+
+    <div class="grid">
+
+      <!-- TODAY'S WORKOUT: start and finish a real session -->
+      <section class="card card-summary" id="workouts">
+        <h2>Today's workout</h2>
+        <p class="workout-name" id="session-status">Ready when you are</p>
+        <p class="timer" id="timer" hidden>00:00</p>
+        <div class="stats">
+          <div class="stat"><strong id="stat-done">0</strong><span>exercises done</span></div>
+          <div class="stat"><strong id="stat-checkmin">0</strong><span>checklist minutes</span></div>
+          <div class="stat"><strong id="stat-tracked">0</strong><span>tracked minutes today</span></div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="session-btn" type="button">Start workout</button>
+          <button class="btn btn-ghost" id="discard-btn" type="button" hidden>Discard</button>
+        </div>
+      </section>
+
+      <!-- DAILY CHECKLIST: add, edit, delete, complete -->
+      <section class="card card-checklist">
+        <div class="card-head">
+          <h2>Daily checklist</h2>
+          <span class="pill" id="check-count">0 / 0</span>
+        </div>
+        <div class="bar"><div class="bar-fill" id="check-bar"></div></div>
+        <ul class="checklist" id="checklist"></ul>
+        <p class="empty" id="checklist-empty">No exercises yet. Add your first one below.</p>
+        <form id="exercise-form" class="exercise-form" novalidate>
+          <input id="ex-name" type="text" maxlength="40" placeholder="Exercise name" aria-label="Exercise name">
+          <input id="ex-min" type="number" inputmode="numeric" min="1" max="180" placeholder="Min" aria-label="Duration in minutes">
+          <button class="btn btn-small" id="ex-submit" type="submit">Add</button>
+          <button class="btn btn-ghost btn-small" id="ex-cancel" type="button" hidden>Cancel</button>
+        </form>
+        <p class="form-msg" id="ex-msg" role="alert"></p>
+        <p class="hint" id="check-minutes"></p>
+      </section>
+
+      <!-- 15-DAY CHALLENGE -->
+      <section class="card card-challenge" id="challenge">
+        <div class="card-head">
+          <h2>15-day challenge</h2>
+          <span class="pill pill-lavender" id="challenge-label"></span>
+        </div>
+        <form id="start-form" class="inline-form" novalidate>
+          <label for="start-date">Start date</label>
+          <input id="start-date" type="date">
+          <button class="btn btn-small" type="submit">Start challenge</button>
+        </form>
+        <p class="form-msg" id="start-msg" role="alert"></p>
+        <div class="days" id="days"></div>
+        <div class="stats">
+          <div class="stat"><strong id="ch-done">0</strong><span>completed</span></div>
+          <div class="stat"><strong id="ch-left">15</strong><span>remaining</span></div>
+          <div class="stat"><strong id="ch-pct">0%</strong><span>progress</span></div>
+        </div>
+        <div class="bar"><div class="bar-fill" id="challenge-bar"></div></div>
+        <p class="hint" id="challenge-hint"></p>
+        <div class="actions">
+          <button class="btn" id="complete-btn" type="button" hidden>Mark day complete</button>
+          <button class="btn btn-ghost" id="reset-btn" type="button" hidden>Reset challenge</button>
+        </div>
+      </section>
+
+      <!-- WEEKLY ACTIVITY CHART -->
+      <section class="card card-chart" id="progress">
+        <div class="card-head">
+          <h2>This week</h2>
+          <span class="pill pill-blue" id="week-total"></span>
+        </div>
+        <div class="chart" id="chart" role="img" aria-label="Minutes of activity per day this week"></div>
+        <p class="empty" id="chart-empty">No workouts logged this week yet.</p>
+      </section>
+
+      <!-- WORKOUT HISTORY -->
+      <section class="card card-history">
+        <div class="card-head">
+          <h2>Recent workouts</h2>
+          <button class="link-btn" id="history-toggle" type="button" hidden>See all</button>
+        </div>
+        <ul class="history" id="history"></ul>
+        <p class="empty" id="history-empty">No workouts saved yet. Press "Start workout" to record your first one.</p>
+      </section>
+
+    </div>
+
+    <p class="note">Your data is saved in this browser on this device only. It does not sync between your laptop and phone.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

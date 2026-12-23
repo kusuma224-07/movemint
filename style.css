@@ -1,0 +1,266 @@
+/* ===== 1. DESIGN TOKENS (change colours here and the whole site updates) ===== */
+:root {
+  --mint: #7fd8b5;
+  --mint-soft: #dff6ec;
+  --lavender: #b9a6ef;
+  --lavender-soft: #ece6fb;
+  --blue: #9cc5f5;
+  --blue-soft: #e1eefc;
+  --bg: #faf9f6;          /* off-white page background */
+  --card: #ffffff;
+  --text: #2d3250;
+  --muted: #7a7f9a;
+  --radius: 22px;
+  --shadow: 0 6px 20px rgba(80, 90, 140, 0.08);
+}
+
+/* ===== 2. BASE ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Nunito", system-ui, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* Visible keyboard focus for accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--lavender);
+  outline-offset: 2px;
+}
+
+/* ===== 3. TOP BAR + NAVIGATION ===== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 28px;
+  background: rgba(250, 249, 246, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #eceaf3;
+}
+
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.35rem; }
+
+.nav { display: flex; gap: 6px; }
+
+.nav-link {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background 0.2s, color 0.2s;
+}
+.nav-link:hover { background: var(--lavender-soft); color: var(--text); }
+.nav-link.active { background: var(--mint-soft); color: var(--text); }
+
+/* ===== 4. PAGE LAYOUT ===== */
+.page { max-width: 1100px; margin: 0 auto; padding: 28px 20px 40px; }
+
+.welcome { margin-bottom: 24px; }
+.date { color: var(--muted); font-weight: 600; }
+.welcome h1 { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 800; line-height: 1.15; }
+.subtitle { color: var(--muted); margin-top: 4px; }
+
+/* Two columns on laptops, one column on phones */
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.card-chart, .card-history { grid-column: span 1; }
+
+/* ===== 5. CARDS ===== */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.card h2 { font-size: 1.15rem; font-weight: 800; }
+.card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+
+.pill {
+  background: var(--mint-soft);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.pill-lavender { background: var(--lavender-soft); }
+.pill-blue { background: var(--blue-soft); }
+
+.link { color: var(--muted); font-weight: 700; font-size: 0.9rem; }
+.link:hover { color: var(--text); }
+
+/* Today's summary card gets a mint tint so it stands out first */
+.card-summary { background: linear-gradient(135deg, var(--mint-soft), #f3fbf8); }
+.workout-name { font-size: 1.6rem; font-weight: 800; margin: 6px 0 16px; }
+
+.stats { display: flex; gap: 12px; margin-bottom: 20px; }
+.stat {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 16px;
+  padding: 12px;
+  text-align: center;
+}
+.stat strong { display: block; font-size: 1.5rem; }
+.stat span { font-size: 0.8rem; color: var(--muted); }
+
+.btn {
+  background: var(--text);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 26px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+/* ===== 6. CHECKLIST ===== */
+.bar { height: 10px; background: var(--lavender-soft); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+.bar-fill { height: 100%; width: 0; background: var(--mint); border-radius: 999px; transition: width 0.35s; }
+
+.checklist label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.checklist label:hover { background: var(--bg); }
+.checklist input { width: 20px; height: 20px; accent-color: #4cc79a; flex-shrink: 0; }
+.checklist .detail { margin-left: auto; color: var(--muted); font-size: 0.85rem; }
+.checklist input:checked ~ .name { text-decoration: line-through; color: var(--muted); }
+
+/* ===== 7. CHALLENGE DAYS ===== */
+.days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.day {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bg);
+  font-weight: 800;
+  color: var(--muted);
+}
+.day.done { background: var(--mint); color: #fff; }
+.day.today { background: var(--lavender); color: #fff; box-shadow: 0 0 0 4px var(--lavender-soft); }
+.hint { margin-top: 14px; color: var(--muted); font-size: 0.9rem; }
+
+/* ===== 8. WEEKLY CHART (bars are plain divs, no library) ===== */
+.chart { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; height: 180px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; }
+.bar-col .col { width: 100%; max-width: 38px; background: var(--blue); border-radius: 12px 12px 6px 6px; min-height: 6px; }
+.bar-col.today .col { background: var(--lavender); }
+.bar-col .val { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
+.bar-col .lbl { font-size: 0.8rem; font-weight: 700; }
+
+/* ===== 9. HISTORY ===== */
+.history li { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid #f0eef6; }
+.history li:last-child { border-bottom: 0; }
+.icon { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; font-size: 1.2rem; background: var(--blue-soft); flex-shrink: 0; }
+.history .info { flex: 1; }
+.history .info strong { display: block; }
+.history .info span, .history .when { color: var(--muted); font-size: 0.85rem; }
+
+/* ===== 10. PHONES: one column + bottom tab bar ===== */
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; }
+  .page { padding-bottom: 100px; }          /* space so the tab bar never covers content */
+  .topbar { padding: 12px 18px; }
+
+  .nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    justify-content: space-around;
+    background: #fff;
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 20px rgba(80, 90, 140, 0.1);
+    z-index: 20;
+  }
+  .nav-link { display: flex; flex-direction: column; align-items: center; font-size: 0.75rem; padding: 6px 12px; }
+  .nav-link span { font-size: 1.3rem; }
+  .stats { flex-wrap: wrap; }
+}
+
+/* Respect people who turn off animations */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* =====================================================
+   PHASE 2 ADDITIONS (forms, buttons, sessions, history)
+   ===================================================== */
+[hidden] { display: none !important; }
+
+.card-history { grid-column: 1 / -1; }
+.totals { margin-bottom: 20px; }
+.totals .stats { margin-bottom: 14px; }
+.card-challenge .stats { margin: 16px 0 12px; }
+
+/* Forms */
+.inline-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.inline-form label { font-weight: 700; font-size: 0.9rem; }
+input[type="text"], input[type="number"], input[type="date"] {
+  font: inherit;
+  padding: 9px 14px;
+  border: 2px solid var(--lavender-soft);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--text);
+  min-width: 0;
+}
+input[type="text"]:focus, input[type="number"]:focus, input[type="date"]:focus { border-color: var(--lavender); }
+#weight { width: 100px; }
+.exercise-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.exercise-form #ex-name { flex: 1 1 160px; }
+.exercise-form #ex-min { width: 84px; }
+.form-msg { min-height: 1.2em; margin-top: 6px; font-size: 0.85rem; font-weight: 700; color: #c0455f; }
+.form-msg.ok { color: #2e9c74; }
+
+/* Buttons */
+.btn-small { padding: 9px 18px; font-size: 0.9rem; }
+.btn-ghost { background: var(--lavender-soft); color: var(--text); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.link-btn { background: none; border: 0; font: inherit; font-weight: 700; font-size: 0.9rem; color: var(--muted); cursor: pointer; }
+.link-btn:hover { color: var(--text); }
+.icon-btn { background: none; border: 0; cursor: pointer; font-size: 1rem; padding: 8px; border-radius: 10px; }
+.icon-btn:hover { background: var(--lavender-soft); }
+
+/* Checklist rows now hold a label plus two small buttons */
+.checklist li { display: flex; align-items: center; gap: 2px; }
+.checklist label { flex: 1; min-width: 0; }
+.checklist .name { overflow-wrap: anywhere; }
+
+/* Timer, empty states, notes */
+.timer { font-size: 2.2rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+.empty { color: var(--muted); padding: 12px 0; }
+.note { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 24px; }
+.warning { background: #fff3d6; border-radius: 16px; padding: 12px 16px; margin-bottom: 16px; font-weight: 700; }
+
+/* Challenge circles: done + today can combine; missed days look faded */
+.day.done.today { background: var(--mint); }
+.day.missed { background: transparent; border: 2px dashed #d8d3ea; }
+
+/* History: each session opens to show details */
+.history li { display: block; }
+.history summary { display: flex; align-items: center; gap: 14px; cursor: pointer; list-style: none; }
+.history summary::-webkit-details-marker { display: none; }
+.session-detail { padding: 10px 0 4px 56px; color: var(--muted); font-size: 0.9rem; }
+.session-detail ul { margin-top: 6px; list-style: disc; padding-left: 18px; }
+
+@media (max-width: 760px) {
+  .session-detail { padding-left: 0; }
+}
